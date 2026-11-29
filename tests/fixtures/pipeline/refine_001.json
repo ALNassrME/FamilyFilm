@@ -1,0 +1,6 @@
+{
+ "is_unsuitable": true, "category": "kissing", "severity": "moderate",
+ "start_label": "00:00:05.250", "end_label": "00:00:09.750",
+ "title_ar": "قبلة", "description_ar": "قبلة بين البطل والبطلة في المشهد الثاني.",
+ "false_positive_reason_ar": ""
+}

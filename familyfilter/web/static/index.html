@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="i18n-wait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Family Film</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- Family Film: every visible text comes from the catalogs (data-i18n*, app.js t()); docs/I18N.md -->
+<header class="topbar" id="topbar">
+  <!-- the title bar: inside the program window it is the window's own title bar (desktop.py, winframe.py) -->
+  <div class="titlebar" id="titlebar">
+    <div class="brand" id="brand">
+      <img class="logo" src="/logo.png" alt="" width="40" height="40">
+      <div class="brand-text">
+        <h1 data-i18n="app.name"></h1>
+        <p data-i18n="app.tagline"></p>
+      </div>
+    </div>
+    <div class="top-actions" id="topActions">
+      <button type="button" class="engine-pill" id="enginePill"><span class="dot"></span><span id="enginePillText"></span></button>
+      <div class="lang-box" id="langBox">
+        <button type="button" class="top-btn" id="btnLang" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" data-i18n-title="ui.language">
+          <span class="ico" data-icon="globe"></span><span id="langCur"></span><span class="ico chev" data-icon="chevron" data-size="16"></span>
+        </button>
+        <div class="lang-menu" id="langMenu" hidden>
+          <div class="lang-items" id="langItems" role="menu" data-i18n-aria="ui.language"></div>
+          <div class="lang-note" data-i18n="ui.lang_note"></div>
+        </div>
+      </div>
+      <button type="button" class="top-btn icon-only support-btn" id="btnSupport" data-i18n-title="ui.support" hidden><span class="ico" data-icon="heart" data-size="20"></span></button>
+      <button type="button" class="top-btn icon-only" id="btnSettings" aria-haspopup="dialog" aria-controls="settingsPanel" data-i18n-title="ui.settings"><span class="ico" data-icon="gear" data-size="20"></span></button>
+    </div>
+    <div class="win-ctrls" id="winCtrls" hidden>
+      <button type="button" class="win-btn" id="btnWinMin" data-i18n-title="ui.win_min"><span class="ico" data-icon="winMin" data-size="16"></span></button>
+      <button type="button" class="win-btn" id="btnWinMax" data-i18n-title="ui.win_max"><span class="ico" data-icon="winMax" data-size="16"></span></button>
+      <button type="button" class="win-btn close" id="btnWinClose" data-i18n-title="fmt.close"><span class="ico" data-icon="x" data-size="16"></span></button>
+    </div>
+  </div>
+  <nav class="stepper" id="steps" data-i18n-aria="ui.steps_nav">
+    <ol>
+      <li><button type="button" class="step" data-step="1"><span class="n"><span class="num">1</span></span><span class="lbl" data-i18n="ui.step_movie"></span></button></li>
+      <li><button type="button" class="step" data-step="2"><span class="n"><span class="num">2</span></span><span class="lbl" data-i18n="ui.step_review"></span></button></li>
+      <li><button type="button" class="step" data-step="3"><span class="n"><span class="num">3</span></span><span class="lbl" data-i18n="ui.step_report"></span></button></li>
+      <li><button type="button" class="step" data-step="4"><span class="n"><span class="num">4</span></span><span class="lbl" data-i18n="ui.step_subs"></span></button></li>
+      <li><button type="button" class="step" data-step="5"><span class="n"><span class="num">5</span></span><span class="lbl" data-i18n="ui.step_create"></span></button></li>
+    </ol>
+  </nav>
+</header>
+
+<main id="main">
+  <div id="tokenBanner" class="note err banner" role="alert" hidden></div>
+  <div id="depsBanner" class="dep-banner" role="status" aria-live="polite" hidden></div>
+
+  <!-- 1 ------------------------------------------------------------------ movie -->
+  <section class="panel" id="sec-movie" aria-labelledby="h-movie">
+    <div class="panel-head">
+      <span class="panel-ic" data-icon="film" data-size="22"></span>
+      <h2 id="h-movie" tabindex="-1" data-i18n="ui.movie_title"></h2>
+      <button type="button" class="help-btn" data-help="movie" aria-expanded="false">!</button>
+    </div>
+    <div class="panel-body">
+      <div class="dropzone" id="dropZone">
+        <div class="dz-art" data-icon="upload" data-size="34"></div>
+        <div class="dz-title" data-i18n="ui.drop_title"></div>
+        <button type="button" class="btn primary big" id="btnBrowse"><span class="ico" data-icon="folder"></span><span data-i18n="ui.choose_file"></span></button>
+      </div>
+      <div class="path-row">
+        <input type="text" id="moviePath" class="ltr" dir="ltr" spellcheck="false" autocomplete="off"
+               placeholder="C:\Movies\Film (2000).mkv" data-i18n-title="ui.path_label">
+        <button type="button" class="btn" id="btnProbe" data-i18n="ui.probe"></button>
+      </div>
+      <div class="recent" id="recentBox" hidden></div>
+      <div id="movieError" class="note err" hidden></div>
+      <div id="movieCard" class="movie-card" hidden></div>
+    </div>
+    <div class="panel-foot">
+      <span></span>
+      <button type="button" class="btn next" data-go="2"><span data-i18n="ui.next"></span><span class="ico flip" data-icon="arrow"></span></button>
+    </div>
+  </section>
+
+  <!-- 2 ------------------------------------------------------------------ review -->
+  <section class="panel" id="sec-review" aria-labelledby="h-review" hidden>
+    <div class="panel-head">
+      <span class="panel-ic" data-icon="eye" data-size="22"></span>
+      <h2 id="h-review" tabindex="-1" data-i18n="ui.review_title"></h2>
+      <button type="button" class="help-btn" data-help="review" aria-expanded="false">!</button>
+    </div>
+    <div class="panel-body">
+      <div class="locked-note" data-locked data-i18n="ui.locked_movie"></div>
+      <div class="stack">
+        <div class="engine-line">
+          <span class="lbl" data-i18n="ui.engine"></span>
+          <span id="reviewEngine" class="engine-name"></span>
+          <span class="status-badge wait" id="reviewEngineStatus"></span>
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost small" id="btnCheckEngine2" data-i18n="ui.check_connection"></button>
+          <button type="button" class="btn ghost small" data-goto="setEngine" data-i18n="ui.change_engine"></button>
+        </div>
+        <div class="cost-wrap" id="costWrap" hidden>
+          <div class="cost" id="reviewCost"></div>
+          <button type="button" class="help-btn" id="helpCost" data-help="cost_api" aria-expanded="false">!</button>
+        </div>
+        <div id="reviewState" class="note info" hidden></div>
+        <div class="cta-row">
+          <button type="button" class="btn primary big" id="btnReview"></button>
+          <button type="button" class="btn" id="btnRetryRefused" hidden data-i18n="ui.retry_refused"></button>
+          <button type="button" class="help-btn" id="helpRetry" data-help="retry_refused" aria-expanded="false" hidden>!</button>
+          <button type="button" class="btn danger" id="btnReviewCancel" hidden data-i18n="fmt.cancel"></button>
+        </div>
+        <div id="reviewProgress" hidden></div>
+      </div>
+    </div>
+    <div class="panel-foot">
+      <button type="button" class="btn ghost back" data-go="1"><span class="ico flip" data-icon="back"></span><span data-i18n="ui.back"></span></button>
+      <button type="button" class="btn next" data-go="3"><span data-i18n="ui.next"></span><span class="ico flip" data-icon="arrow"></span></button>
+    </div>
+  </section>
+
+  <!-- 3 ------------------------------------------------------------------ report -->
+  <section class="panel" id="sec-report" aria-labelledby="h-report" hidden>
+    <div class="panel-head">
+      <span class="panel-ic" data-icon="report" data-size="22"></span>
+      <h2 id="h-report" tabindex="-1" data-i18n="ui.report_title"></h2>
+      <button type="button" class="help-btn" data-help="report" aria-expanded="false">!</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn small" id="btnPrint" disabled><span class="ico" data-icon="printer" data-size="16"></span><span data-i18n="ui.print"></span></button>
+    </div>
+    <div class="panel-body">
+      <div class="locked-note" data-locked data-i18n="ui.locked_report"></div>
+      <div id="reportEmpty" class="empty-state" hidden>
+        <span class="empty-ic" data-icon="report" data-size="30"></span>
+        <div data-i18n="ui.report_empty"></div>
+        <button type="button" class="btn primary" data-go="2"><span class="ico" data-icon="eye"></span><span data-i18n="ui.go_review"></span></button>
+      </div>
+      <div id="reportBody" hidden>
+        <p class="report-summary" id="reportSummary" dir="auto"></p>
+        <div class="chips report-meta" id="reportMeta" hidden></div>
+        <div class="stat-cards" id="reportStats"></div>
+        <div id="reportWarnings"></div>
+        <div class="toolbar" role="toolbar" data-i18n-aria="ui.select_toolbar">
+          <button type="button" class="btn small" id="btnSelInappropriate"><span class="ico" data-icon="eyeOff" data-size="16"></span><span data-i18n="ui.sel_inappropriate"></span></button>
+          <button type="button" class="btn small" id="btnSelViolence"><span class="ico" data-icon="bolt" data-size="16"></span><span data-i18n="ui.sel_violence"></span></button>
+          <button type="button" class="btn small ghost" id="btnSelNone" data-i18n="ui.sel_none"></button>
+          <button type="button" class="help-btn" data-help="quick_select" aria-expanded="false">!</button>
+          <span class="sel-count" id="selCount" aria-live="polite"></span>
+        </div>
+        <div id="reportGroups"></div>
+      </div>
+    </div>
+    <div class="panel-foot">
+      <button type="button" class="btn ghost back" data-go="2"><span class="ico flip" data-icon="back"></span><span data-i18n="ui.back"></span></button>
+      <button type="button" class="btn next" data-go="4"><span data-i18n="ui.next"></span><span class="ico flip" data-icon="arrow"></span></button>
+    </div>
+  </section>
+
+  <!-- 4 ------------------------------------------------------------------ subtitles -->
+  <section class="panel" id="sec-subs" aria-labelledby="h-subs" hidden>
+    <div class="panel-head">
+      <span class="panel-ic" data-icon="subs" data-size="22"></span>
+      <h2 id="h-subs" tabindex="-1" data-i18n="ui.subs_title"></h2>
+      <button type="button" class="help-btn" data-help="subs" aria-expanded="false">!</button>
+      <span class="optional-tag" data-i18n="ui.optional"></span>
+    </div>
+    <div class="panel-body">
+      <div class="locked-note" data-locked data-i18n="ui.locked_subs"></div>
+      <div class="stack">
+        <div class="field">
+          <div class="lbl-row"><label class="lbl" for="srcTrack" data-i18n="ui.sub_source"></label><button type="button" class="help-btn" data-help="source" aria-expanded="false">!</button></div>
+          <select id="srcTrack"></select>
+        </div>
+        <div id="srcNote" class="note warn" hidden></div>
+
+        <div class="opt-block" id="blkTranslate">
+          <div class="check-row">
+            <label class="check big"><input type="checkbox" id="optTranslate"><span data-i18n="ui.translate_opt"></span></label>
+            <button type="button" class="help-btn" data-help="translate" aria-expanded="false">!</button>
+          </div>
+          <div class="opt-sub" id="translateOpts">
+            <div class="grid2">
+              <div class="field"><label class="lbl" for="targetLang" data-i18n="ui.target_lang"></label><select id="targetLang"></select></div>
+              <div class="field"><label class="lbl" for="targetFree" data-i18n="ui.target_free"></label>
+                <input type="text" id="targetFree" data-i18n-ph="ui.target_free_ph" autocomplete="off"></div>
+            </div>
+            <div class="check-row">
+              <label class="check"><input type="checkbox" id="optFamilySafe" checked><span data-i18n="ui.family_safe"></span></label>
+              <button type="button" class="help-btn" data-help="family_safe" aria-expanded="false">!</button>
+            </div>
+            <div class="help" id="trCost"></div>
+          </div>
+        </div>
+
+        <div class="opt-block" id="blkFamily">
+          <div class="check-row">
+            <label class="check big"><input type="checkbox" id="optFamilyOnly"><span data-i18n="ui.family_only"></span></label>
+            <button type="button" class="help-btn" data-help="family_only" aria-expanded="false">!</button>
+          </div>
+        </div>
+
+        <div class="check-row" id="keepExtWrap" hidden>
+          <label class="check"><input type="checkbox" id="optKeepExt" checked><span data-i18n="ui.keep_ext"></span></label>
+          <button type="button" class="help-btn" data-help="keep_ext" aria-expanded="false">!</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel-foot">
+      <button type="button" class="btn ghost back" data-go="3"><span class="ico flip" data-icon="back"></span><span data-i18n="ui.back"></span></button>
+      <button type="button" class="btn next" data-go="5"><span data-i18n="ui.next"></span><span class="ico flip" data-icon="arrow"></span></button>
+    </div>
+  </section>
+
+  <!-- 5 ------------------------------------------------------------------ new copy -->
+  <section class="panel" id="sec-create" aria-labelledby="h-create" hidden>
+    <div class="panel-head">
+      <span class="panel-ic" data-icon="shield" data-size="22"></span>
+      <h2 id="h-create" tabindex="-1" data-i18n="ui.create_title"></h2>
+      <button type="button" class="help-btn" data-help="create" aria-expanded="false">!</button>
+    </div>
+    <div class="panel-body">
+      <div class="locked-note" data-locked data-i18n="ui.locked_subs"></div>
+      <div class="stack">
+        <ul class="summary-list" id="createSummary"></ul>
+        <div class="field">
+          <div class="lbl-row"><label class="lbl" for="outDir" data-i18n="ui.out_folder"></label></div>
+          <div class="keybox">
+            <input type="text" id="outDir" class="ltr" dir="ltr" spellcheck="false" autocomplete="off">
+            <button type="button" class="btn" id="btnOutDir" data-i18n="ui.change"></button>
+          </div>
+          <div class="help" id="outName"></div>
+        </div>
+        <div class="cta-row">
+          <button type="button" class="btn primary big" id="btnCreate" disabled></button>
+          <button type="button" class="btn danger" id="btnCreateCancel" hidden data-i18n="fmt.cancel"></button>
+          <span class="help" id="createHint"></span>
+        </div>
+        <div id="editProgress" hidden></div>
+        <div id="resultCard" hidden></div>
+      </div>
+    </div>
+    <div class="panel-foot">
+      <button type="button" class="btn ghost back" data-go="4"><span class="ico flip" data-icon="back"></span><span data-i18n="ui.back"></span></button>
+      <span></span>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <img src="/logo.png" alt="" width="20" height="20">
+  <span id="footCredit"></span><span class="sep" id="footSep" aria-hidden="true">·</span><span id="footVersion"></span>
+  <span class="sep" id="footSupportSep" aria-hidden="true" hidden>·</span>
+  <button type="button" class="foot-support" id="footSupport" hidden><span class="ico" data-icon="heart" data-size="14"></span><span data-i18n="ui.support"></span></button>
+</footer>
+
+<!-- settings (gear): a side panel above the page -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="h-settings" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="panel-ic" data-icon="gear" data-size="22"></span>
+    <h2 id="h-settings" tabindex="-1" data-i18n="ui.settings"></h2>
+    <button type="button" class="help-btn" data-help="settings" aria-expanded="false">!</button>
+    <span class="spacer"></span>
+    <button type="button" class="top-btn icon-only" id="btnCloseSettings" data-i18n-title="fmt.close"><span class="ico" data-icon="x" data-size="20"></span></button>
+  </div>
+  <div class="drawer-body">
+    <section class="set-card" id="setEngine" aria-labelledby="h-engine">
+      <h3 id="h-engine" data-i18n="ui.ai_engine"></h3>
+      <div class="radio-cards" id="engineRadios">
+        <div class="radio-card">
+          <label><input type="radio" name="engine" value="anthropic"><span class="rc-text"><span class="t" data-i18n="srv.engine_anthropic"></span><span class="d" data-i18n="ui.engine_api_sub"></span></span></label>
+          <button type="button" class="help-btn" data-help="engine_api" aria-expanded="false">!</button>
+        </div>
+        <div class="radio-card">
+          <label><input type="radio" name="engine" value="claude_cli"><span class="rc-text"><span class="t" data-i18n="srv.engine_cli"></span><span class="d" data-i18n="ui.engine_cli_sub"></span></span></label>
+          <button type="button" class="help-btn" data-help="engine_cli" aria-expanded="false">!</button>
+        </div>
+        <div class="radio-card" id="mockRadio" hidden>
+          <label><input type="radio" name="engine" value="mock"><span class="rc-text"><span class="t" data-i18n="srv.engine_mock"></span><span class="d" data-i18n="ui.engine_mock_sub"></span></span></label>
+        </div>
+      </div>
+
+      <div class="stack" id="apiBlock">
+        <div class="field">
+          <div class="lbl-row"><label class="lbl" for="apiKey" data-i18n="ui.api_key"></label><button type="button" class="help-btn" data-help="api_key" aria-expanded="false">!</button></div>
+          <div class="keybox">
+            <input type="password" id="apiKey" class="ltr" dir="ltr" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+            <button type="button" class="btn" id="btnShowKey" aria-pressed="false" data-i18n="ui.show"></button>
+            <button type="button" class="btn danger" id="btnClearKey" hidden data-i18n="ui.delete_key"></button>
+          </div>
+        </div>
+        <div class="saved-key" id="savedKey"></div>
+        <div class="status-line" id="sdkStatus"></div>
+      </div>
+
+      <div class="stack" id="cliBlock">
+        <div class="field">
+          <div class="lbl-row"><label class="lbl" for="cliPath" data-i18n="ui.cli_path"></label><button type="button" class="help-btn" data-help="cli" aria-expanded="false">!</button></div>
+          <div class="keybox">
+            <input type="text" id="cliPath" class="ltr" dir="ltr" spellcheck="false" autocomplete="off" data-i18n-ph="ui.auto_detect">
+            <button type="button" class="btn" id="btnCliBrowse" data-i18n="ui.browse"></button>
+          </div>
+        </div>
+        <div class="status-line" id="cliStatus"></div>
+        <div class="row">
+          <button type="button" class="btn primary" id="btnInstallCli" hidden><span class="ico" data-icon="download" data-size="16"></span><span data-i18n="ui.install_cli"></span></button>
+          <button type="button" class="btn" id="btnLogin" data-i18n="ui.login"></button>
+          <button type="button" class="btn ghost" id="btnCliRefresh" data-i18n="ui.refresh_status"></button>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <div class="lbl-row"><label class="lbl" for="modelSel" data-i18n="ui.model"></label><button type="button" class="help-btn" data-help="model" aria-expanded="false">!</button></div>
+          <select id="modelSel"></select>
+        </div>
+        <div class="field">
+          <div class="lbl-row"><label class="lbl" for="parallel" data-i18n="ui.parallel"></label><button type="button" class="help-btn" data-help="parallel" aria-expanded="false">!</button></div>
+          <select id="parallel">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+            <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+          </select>
+        </div>
+      </div>
+      <div class="check-row">
+        <label class="check"><input type="checkbox" id="reviewViolence"><span data-i18n="ui.review_violence"></span></label>
+        <button type="button" class="help-btn" data-help="review_violence" aria-expanded="false">!</button>
+      </div>
+    </section>
+
+    <section class="set-card" id="setFolders" aria-labelledby="h-folders">
+      <h3 id="h-folders" data-i18n="ui.folders"></h3>
+      <div class="field">
+        <div class="lbl-row"><label class="lbl" for="ffmpegDir" data-i18n="ui.ffmpeg_dir"></label><button type="button" class="help-btn" data-help="ffmpeg" aria-expanded="false">!</button></div>
+        <div class="keybox">
+          <input type="text" id="ffmpegDir" class="ltr" dir="ltr" spellcheck="false" autocomplete="off">
+          <button type="button" class="btn" id="btnFfBrowse" data-i18n="ui.browse"></button>
+        </div>
+        <div class="status-line" id="ffStatus"></div>
+      </div>
+      <div class="field">
+        <div class="lbl-row"><label class="lbl" for="outputDirSetting" data-i18n="ui.output_dir"></label><button type="button" class="help-btn" data-help="output" aria-expanded="false">!</button></div>
+        <div class="keybox">
+          <input type="text" id="outputDirSetting" class="ltr" dir="ltr" spellcheck="false" autocomplete="off" data-i18n-ph="ui.next_to_movie">
+          <button type="button" class="btn" id="btnOutSetting" data-i18n="ui.browse"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="set-card" id="setReqs" aria-labelledby="h-reqs">
+      <div class="set-head">
+        <span class="ico" data-icon="box"></span>
+        <h3 id="h-reqs" data-i18n="ui.requirements"></h3>
+        <button type="button" class="help-btn" data-help="requirements" aria-expanded="false">!</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost small" id="btnDepsRefresh" data-i18n="ui.dep_recheck"></button>
+      </div>
+      <div class="req-list" id="reqList"></div>
+    </section>
+
+    <section class="set-card about" aria-labelledby="h-about">
+      <img src="/logo.png" alt="" width="64" height="64">
+      <div>
+        <h3 id="h-about" data-i18n="app.name"></h3>
+        <div class="muted" data-i18n="app.tagline"></div>
+        <div class="about-credit" id="aboutCredit"></div>
+        <div class="small muted" id="aboutVersion"></div>
+        <div class="small muted" id="aboutConfig"></div>
+        <div class="row about-links">
+          <button type="button" class="btn small support-cta" id="aboutSupport" hidden><span class="ico" data-icon="heart" data-size="16"></span><span data-i18n="ui.support"></span></button>
+          <button type="button" class="btn small ghost" id="aboutRepo" hidden><span class="ico" data-icon="globe" data-size="16"></span><span data-i18n="ui.project_page"></span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="drawer-foot">
+    <button type="button" class="btn primary" id="btnSaveSettings" data-i18n="ui.save_settings"></button>
+    <button type="button" class="btn" id="btnCheckEngine" data-i18n="ui.check_connection"></button>
+    <span class="status-line" id="checkResult" aria-live="polite"></span>
+  </div>
+</aside>
+
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+<div class="help-pop" id="helpPop" role="dialog" data-i18n-aria="ui.explanation" hidden><div class="hp-body" id="helpBody" aria-live="polite"></div></div>
+<div class="drag-veil" aria-hidden="true"><div class="veil-card"><span class="dz-art" data-icon="upload" data-size="34"></span><b data-i18n="ui.drop_veil"></b></div></div>
+<dialog class="lightbox" id="lightbox">
+  <div class="lb-body">
+    <div class="lb-head"><b id="lbTitle"></b><button type="button" class="btn small x" id="lbClose" data-i18n="fmt.close"></button></div>
+    <div class="lb-imgs" id="lbImgs"></div>
+    <div id="lbText" class="muted"></div>
+  </div>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>

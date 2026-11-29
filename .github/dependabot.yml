@@ -1,0 +1,12 @@
+# Dependabot (GitHub): once a month, one pull request that updates the Python requirements
+# (requirements.txt, requirements-build.txt). Test the program and rebuild the exe before merging it.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      python-packages:
+        patterns:
+          - "*"

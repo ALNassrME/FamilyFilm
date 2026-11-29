@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/ALNassrME/FamilyFilm/security/policy
+    about: Privately, as the security policy describes, so it is not public before it is fixed. · أبلغ عن الثغرة بشكل خاص كما توضّح سياسة الأمان، كي لا تُنشر قبل إصلاحها.
+  - name: Questions and help
+    url: https://github.com/ALNassrME/FamilyFilm#readme
+    about: How to use it, costs, privacy and troubleshooting are in the README. · طريقة الاستخدام والتكلفة والخصوصية وحل المشكلات في ملف README.

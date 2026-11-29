@@ -1,0 +1,9 @@
+{
+ "app.name": {"en": "Family Film", "ar": "فلم عائلي"},
+ "app.tagline": {"en": "Watch together, worry-free", "ar": "شاهدوا معًا بلا قلق"},
+ "app.developed_by": {"en": "Developed by {developer}", "ar": "تطوير {developer}"},
+ "app.version": {"en": "Version {version}", "ar": "الإصدار {version}"},
+ "fmt.list_sep": {"en": ", ", "ar": "، "},
+ "fmt.cancel": {"en": "Cancel", "ar": "إلغاء"},
+ "fmt.close": {"en": "Close", "ar": "إغلاق"}
+}

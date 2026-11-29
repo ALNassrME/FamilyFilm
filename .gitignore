@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# build output (the exe is attached to a GitHub Release instead)
+build/
+dist/
+*.spec.bak
+
+# movies and media: never committed (tests find real media in tests/media or via environment variables)
+tests/media/
+*.mp4
+*.mkv
+*.m4v
+*.mov
+*.avi
+*.ts
+*.m2ts
+*.wmv
+*.webm
+*.iso
+*.srt
+*.ass
+*.ssa
+*.vtt
+*.sup
+*.idx
+*.sub
+
+# development notes and prototype scripts (local paths): kept on the developer machine only
+docs/notes/
+docs/reference/
+
+# local data, logs, editors, OS files
+*.log
+.env
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,6 @@
+{
+ "is_unsuitable": true, "category": "language", "severity": "mild",
+ "start_label": "0:00:42.210", "end_label": "0:00:43.320",
+ "title_ar": "لفظ نابٍ", "description_ar": "كلمة نابية خفيفة في الحوار.",
+ "false_positive_reason_ar": ""
+}

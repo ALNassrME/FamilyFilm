@@ -1,0 +1,3 @@
+# the program's libraries; tested with anthropic 2.13.0 and pywebview 6.2.1 (untested major versions are kept out)
+anthropic>=2.13,<3
+pywebview>=6.2.1,<7

@@ -1,0 +1,9 @@
+{
+ "findings": [
+  {"first_label": "00:00:05.250", "last_label": "00:00:09.250", "category": "kissing", "severity": "moderate",
+   "what_ar": "قبلة بين رجل وامرأة", "confidence": 0.8, "needs_closer_look": false},
+  {"first_label": "00:00:24.750", "last_label": "00:00:24.750", "category": "violence", "severity": "mild",
+   "what_ar": "حركة سريعة قد تكون شجارًا", "confidence": 0.4, "needs_closer_look": true}
+ ],
+ "sheet_notes_ar": "أنماط اختبار ملونة بعناوين المشاهد"
+}

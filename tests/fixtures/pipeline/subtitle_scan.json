@@ -1,0 +1,8 @@
+{
+ "findings": [
+  {"start": "0:00:05.330", "end": "0:00:07.290", "category": "language", "severity": "mild",
+   "quote": "[NOISE] Damn, that was close!", "note_ar": "لفظ نابٍ خفيف"},
+  {"start": "0:00:42.210", "end": "0:00:43.320", "category": "language", "severity": "mild",
+   "quote": "[NOISE] Hell, no. I'm not going back there.", "note_ar": "لفظ نابٍ خفيف"}
+ ]
+}

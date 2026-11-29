@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "start": "0:00:05.000",
+   "end": "0:00:07.500",
+   "category": "language",
+   "severity": "moderate",
+   "quote": "Get out of here, you bastard!",
+   "note_ar": "لفظ نابٍ"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+name: Bug report
+description: Something in Family Film does not work as it should. · شيء في البرنامج لا يعمل كما ينبغي.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. You can write in English or Arabic.
+        شكرًا لإبلاغك عن المشكلة، ويمكنك الكتابة بالعربية أو بالإنجليزية.
+
+        **A security problem?** Do not report it here: report it privately, as the [security policy](https://github.com/ALNassrME/FamilyFilm/security/policy) describes.
+        **مشكلة أمنية؟** لا تكتبها هنا، بل أبلغ عنها بشكل خاص كما توضّح سياسة الأمان في الرابط أعلاه.
+  - type: input
+    id: version
+    attributes:
+      label: Family Film version
+      description: 'Settings → the Family Film card at the bottom (for example 1.0.0). · الإعدادات ← بطاقة «فلم عائلي» في الأسفل.'
+      placeholder: '1.0.0'
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: 'Press Win+R, type winver and press Enter. · اضغط Win+R واكتب winver ثم Enter.'
+      placeholder: 'Windows 11 24H2'
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: AI engine
+      description: 'Settings → AI engine. · الإعدادات ← محرك الذكاء الاصطناعي.'
+      options:
+        - Claude API (key)
+        - Claude subscription via Claude Code
+        - Not related to the AI review
+    validations:
+      required: true
+  - type: dropdown
+    id: file_type
+    attributes:
+      label: Movie file type
+      description: 'The extension of the movie file. · امتداد ملف الفلم.'
+      options:
+        - MKV
+        - MP4 / M4V
+        - AVI
+        - TS / M2TS / MTS
+        - MOV
+        - Other (write it below)
+        - Not related to a movie file
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: 'What did you do, step by step? · ماذا فعلت، خطوة بخطوة؟'
+      placeholder: |
+        1. Open the movie …
+        2. Click …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: 'Copy the exact message if one was shown; a screenshot helps. · انسخ نص الرسالة كما ظهر، وتفيد لقطة الشاشة.'
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: 'The last lines of %APPDATA%\FamilyFilm\familyfilter.log. It contains folder and movie paths with your Windows user name: replace them first, and never paste your API key. · آخر أسطر السجل: استبدل فيها اسم المستخدم ومسارات الأفلام أولًا، ولا تلصق مفتاح API أبدًا.'
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      description: 'حذفتُ اسم مستخدم ويندوز ومسارات الأفلام من السجل.'
+      options:
+        - label: I removed my Windows user name and movie paths from the log
+          required: true

@@ -1,0 +1,5 @@
+# building dist\FamilyFilm.exe (build_exe.bat): the program's requirements + PyInstaller
+# (only PyInstaller is pinned to the tested version; requirements.txt gives ranges and their dependencies
+# are not pinned, so a later build may bundle newer versions: then run tools\make_notices.py and build again)
+-r requirements.txt
+pyinstaller==6.22.3

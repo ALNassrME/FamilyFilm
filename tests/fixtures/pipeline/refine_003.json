@@ -1,0 +1,6 @@
+{
+ "is_unsuitable": false, "category": "violence", "severity": "mild",
+ "start_label": "00:00:24.750", "end_label": "00:00:27.250",
+ "title_ar": "حركة", "description_ar": "",
+ "false_positive_reason_ar": "حركة عادية في نمط الاختبار وليست عنفًا"
+}

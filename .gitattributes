@@ -1,0 +1,7 @@
+# text files are stored with LF; Windows scripts keep CRLF in the working tree
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary
+*.jpg binary

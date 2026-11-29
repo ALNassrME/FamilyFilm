@@ -1,0 +1,23 @@
+{
+ "findings": [
+  {
+   "first_label": "00:00:12.512",
+   "last_label": "00:00:16.016",
+   "category": "kissing",
+   "severity": "moderate",
+   "what_ar": "قبلة بين رجل وامرأة في غرفة",
+   "confidence": 0.85,
+   "needs_closer_look": false
+  },
+  {
+   "first_label": "00:00:30.030",
+   "last_label": "00:00:30.030",
+   "category": "violence",
+   "severity": "mild",
+   "what_ar": "شجار قصير بين رجلين",
+   "confidence": 0.7,
+   "needs_closer_look": true
+  }
+ ],
+ "sheet_notes_ar": "حوار في منزل ثم مشهد في الشارع"
+}

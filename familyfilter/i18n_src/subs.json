@@ -1,0 +1,22 @@
+{
+ "subs.extract_failed": {"en": "Subtitle number {n} could not be extracted.", "ar": "تعذّر استخراج الترجمة رقم {n}."},
+ "subs.extracting": {"en": "Extracting the subtitles from the movie…", "ar": "جارٍ استخراج الترجمات من الفلم…"},
+ "subs.extracting_pct": {"en": "Extracting the subtitles from the movie… {pct}%", "ar": "جارٍ استخراج الترجمات من الفلم… {pct}%"},
+ "subs.family_cleaning": {"en": "Cleaning unsuitable words from the subtitles… ({done} of {total})", "ar": "جارٍ تنقية الترجمة من الألفاظ غير اللائقة… ({done} من {total})"},
+ "subs.family_done": {"en": "Subtitle cleaning is complete.", "ar": "اكتملت تنقية الترجمة."},
+ "subs.family_scanning": {"en": "Scanning the subtitles for unsuitable words…", "ar": "جارٍ فحص الترجمة بحثًا عن الألفاظ غير اللائقة…"},
+ "subs.glossary": {"en": "Preparing the glossary of names for the translation…", "ar": "جارٍ إعداد مسرد الأسماء للترجمة…"},
+ "subs.label_lines": {"en": "{n} lines", "ar": "{n} سطرًا"},
+ "subs.no_engine": {"en": "Translation needs Claude. Choose how to connect to Claude (an API key or the subscription via Claude Code) and finish setting it up on the Settings page.", "ar": "الترجمة تحتاج إلى Claude. اختر طريقة الاتصال بـ Claude (مفتاح API أو الاشتراك عبر Claude Code) وأكمل إعدادها في صفحة الإعدادات."},
+ "subs.sub_ignored_bitmap": {"en": "Subtitle number {n} ({codec}) was ignored because it is in an unsupported picture format.", "ar": "تم تجاهل الترجمة رقم {n} ({codec}) لأنها بصيغة صور غير مدعومة."},
+ "subs.sub_ignored_codec": {"en": "Subtitle number {n} was ignored because its format ({codec}) is not supported.", "ar": "تم تجاهل الترجمة رقم {n} لأن صيغتها ({codec}) غير مدعومة."},
+ "subs.tag_forced": {"en": "(forced)", "ar": "(إجبارية)"},
+ "subs.tag_sdh": {"en": "(SDH)", "ar": "(لضعاف السمع)"},
+ "subs.translate_done": {"en": "The translation into {language} is complete.", "ar": "اكتملت الترجمة إلى {language}."},
+ "subs.translate_omitted": {"en": "{n} lines could not be translated and will stay untranslated.", "ar": "تعذّرت ترجمة {n} من الأسطر وستبقى دون ترجمة."},
+ "subs.translating": {"en": "Translating into {language}…", "ar": "جارٍ الترجمة إلى {language}…"},
+ "subs.translating_progress": {"en": "Translating into {language}… ({done} of {total} lines translated)", "ar": "جارٍ الترجمة إلى {language}… (تمت ترجمة {done} من {total} سطرًا)"},
+ "subs.unknown_codec": {"en": "?", "ar": "؟"},
+ "subs.where_embedded": {"en": "embedded #{index}", "ar": "مضمّنة #{index}"},
+ "subs.where_external": {"en": "external file: {name}", "ar": "ملف خارجي: {name}"}
+}
