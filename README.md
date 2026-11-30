@@ -37,6 +37,7 @@ at about 3 to 6 US dollars — see [What it costs](#what-it-costs)) or a Claude 
 - [Privacy and safety](#privacy-and-safety)
 - [Requirements](#requirements)
 - [Good to know](#good-to-know)
+- [Questions](#questions)
 - [Troubleshooting](#troubleshooting)
 - [Build from source](#build-from-source)
 - [Support the developer](#support)
@@ -75,7 +76,8 @@ The five options:
 ### Download and start
 
 1. Download **`FamilyFilm.exe`** from the
-   [latest release](https://github.com/ALNassrME/FamilyFilm/releases/latest).
+   [latest release](https://github.com/ALNassrME/FamilyFilm/releases/latest) (or directly:
+   [FamilyFilm.exe](https://github.com/ALNassrME/FamilyFilm/releases/latest/download/FamilyFilm.exe)).
    *Optional:* to check the file, run `Get-FileHash .\FamilyFilm.exe -Algorithm SHA256` in PowerShell in its
    folder and compare the result with the SHA-256 in the release notes.
 2. Double-click it. The program is not signed with a code-signing certificate, so Windows SmartScreen may
@@ -193,8 +195,9 @@ cost).
 ### Good to know
 
 - **Version 1.0.0 is the first public release.** Cutting, subtitles and the whole interface are covered by
-  600+ automated tests; the AI review is tested with a simulated AI. AI can be wrong — **check the report**
-  before you make the copy (the pictures and descriptions help).
+  600+ automated tests; the AI review is tested with a simulated AI and was tried by the developer on
+  full-length movies with Claude. AI can be wrong — **check the report** before you make the copy (the
+  pictures and descriptions help).
 - **The result is always an MKV file.** It plays in VLC, MPC, Plex, Kodi and on most modern TVs.
 - **Cut points move slightly:** to a shot change or a pause in the speech before a scene and to a keyframe
   after it, so a little before or after a scene may be removed too. After making the copy the program checks
@@ -206,6 +209,22 @@ cost).
 - **TS / M2TS / AVI** files are first copied losslessly into a temporary MKV; H.264 or HEVC inside AVI is
   refused (convert it to MKV first, without re-encoding, e.g. with MKVToolNix).
 - A review belongs to that exact file: a moved, converted or changed file is reviewed again.
+
+### Questions
+
+- **Does it remove music?** No. It looks for inappropriate scenes, bad language and violence; the music
+  stays.
+- **Does it work on a phone or a Mac?** No, only on Windows 10 / 11 (64-bit). The copy it makes plays almost
+  anywhere.
+- **Is it always right?** No. AI can miss a scene or mark one that is fine, so look at the report and its
+  pictures before you watch with children.
+- **Does it work in my country?** Wherever Claude is available: see Anthropic's
+  [supported countries and regions](https://www.anthropic.com/legal/supported-regions).
+- **Can I share the new copy?** Family Film is meant for watching movies you are allowed to watch, at home with
+  your family. It does not remove copy protection (DRM) and does not download movies. Keep the copies for your
+  family, and follow the law where you live.
+- **Is it made by Anthropic?** No. Family Film is an independent open-source project. It uses Claude, but it is
+  not affiliated with or endorsed by Anthropic.
 
 ### Troubleshooting
 
@@ -249,7 +268,8 @@ py -3 -m venv .venv
 ### Support the developer
 
 Family Film itself is free; Claude usage is paid to Anthropic (API key) or comes from your Pro / Max plan.
-If it helps your family, you can buy the developer a coffee:
+If it helps your family, a **⭐ star** at the top of this page helps other families find it, and you can buy
+the developer a coffee:
 
 <a href="https://ko-fi.com/alnassrme"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support ALNassrME on Ko-fi"></a>
 
@@ -290,6 +310,7 @@ same page.
 - [الخصوصية والأمان](#الخصوصية-والأمان)
 - [المتطلبات](#المتطلبات)
 - [معلومات مهمة](#معلومات-مهمة)
+- [أسئلة شائعة](#أسئلة-شائعة)
 - [حل المشكلات](#حل-المشكلات)
 - [البناء من المصدر](#البناء-من-المصدر)
 - [ادعم المطوّر](#ادعم-المطوّر)
@@ -324,7 +345,8 @@ same page.
 
 ### التنزيل والتشغيل
 
-1. نزّل **`FamilyFilm.exe`** من [آخر إصدار](https://github.com/ALNassrME/FamilyFilm/releases/latest).
+1. نزّل **`FamilyFilm.exe`** من [آخر إصدار](https://github.com/ALNassrME/FamilyFilm/releases/latest)، أو مباشرة من
+   [هذا الرابط](https://github.com/ALNassrME/FamilyFilm/releases/latest/download/FamilyFilm.exe).
    وللتحقق من سلامة الملف (خطوة اختيارية) افتح PowerShell في مجلده وشغّل الأمر
    &lrm;`Get-FileHash .\FamilyFilm.exe -Algorithm SHA256`&lrm;، ثم قارن الناتج ببصمة SHA-256 المذكورة في ملاحظات
    الإصدار.
@@ -430,8 +452,8 @@ same page.
 ### معلومات مهمة
 
 - **الإصدار 1.0.0 هو أول إصدار منشور.** القص والترجمة والواجهة كلها يغطيها أكثر من 600 اختبار تلقائي؛ ومراجعة الذكاء
-  الاصطناعي مختبرة بذكاء اصطناعي محاكى. وقد يخطئ الذكاء الاصطناعي — **راجع التقرير** قبل إنشاء النسخة (الصور والأوصاف
-  تساعدك).
+  الاصطناعي مختبرة بذكاء اصطناعي محاكى، وجرّبها المطوّر على أفلام كاملة مع Claude. وقد يخطئ الذكاء الاصطناعي — **راجع
+  التقرير** قبل إنشاء النسخة (الصور والأوصاف تساعدك).
 - **النتيجة دائمًا ملف MKV.** يعمل في VLC وMPC وPlex وKodi وعلى أغلب أجهزة التلفاز الحديثة.
 - **تتحرك نقاط القص قليلًا:** إلى تغيّر اللقطة أو توقف الكلام قبل المشهد، وإلى إطار مفتاحي بعده، فقد يُحذف جزء بسيط
   قبل المشهد أو بعده. وبعد إنشاء النسخة يتحقق البرنامج من أن كل مشهد اخترته حُذف فعلًا — وإن لم يُحذف تصبح بطاقة
@@ -442,6 +464,20 @@ same page.
 - **ملفات TS / M2TS / AVI** تُنسخ أولًا بلا فقد إلى ملف MKV مؤقت؛ أما ملفات AVI التي تحتوي على فيديو H.264 أو HEVC
   فلا يقبلها البرنامج (حوّلها أولًا إلى MKV دون إعادة ترميز، مثلًا ببرنامج MKVToolNix).
 - المراجعة مرتبطة بالملف نفسه: إذا نُقل الملف أو حُوِّل أو تغيّر فيُراجَع من جديد.
+
+### أسئلة شائعة
+
+- **هل يحذف الموسيقى؟** لا. يبحث عن المشاهد غير اللائقة والألفاظ والعنف، وتبقى الموسيقى كما هي.
+- **هل يعمل على الجوال أو على Mac؟** لا، يعمل على ويندوز 10 / 11 (64 بت) فقط. أما النسخة التي ينشئها فتعمل في أغلب
+  المشغلات والأجهزة.
+- **هل هو دقيق دائمًا؟** لا. قد يفوت الذكاء الاصطناعي مشهدًا أو يذكر مشهدًا لا بأس به، فراجع التقرير وصوره قبل
+  المشاهدة مع الأطفال.
+- **هل يعمل في بلدي؟** يعمل حيث يتوفر Claude: راجع [قائمة الدول والمناطق المدعومة](https://www.anthropic.com/legal/supported-regions)
+  لدى Anthropic.
+- **هل أشارك النسخة الجديدة مع غيري؟** البرنامج مخصّص لمشاهدة أفلام يحق لك مشاهدتها، في بيتك ومع أسرتك. لا يزيل
+  حماية النسخ (DRM) ولا ينزّل الأفلام. فاحتفظ بالنسخ لأسرتك، والتزم بالقانون في بلدك.
+- **هل البرنامج من Anthropic؟** لا. «فلم عائلي» مشروع مستقل مفتوح المصدر يستعمل Claude، لكنه غير تابع لـ Anthropic
+  ولا معتمد منها.
 
 ### حل المشكلات
 
@@ -467,7 +503,8 @@ same page.
 ### ادعم المطوّر
 
 البرنامج نفسه مجاني، أما استخدام Claude فتدفع ثمنه لشركة Anthropic إن كنت تستعمل مفتاح API، أو يُحسب من
-اشتراكك Pro / Max. وإذا أفاد البرنامج عائلتك يمكنك دعم المطوّر بقهوة:
+اشتراكك Pro / Max. وإذا أفاد البرنامج عائلتك، فإن **نجمة ⭐** أعلى هذه الصفحة تساعد عائلات أخرى على الوصول إليه،
+ويمكنك أيضًا دعم المطوّر بقهوة:
 
 <p align="right"><a href="https://ko-fi.com/alnassrme"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="ادعم ALNassrME على Ko-fi"></a></p>
 
